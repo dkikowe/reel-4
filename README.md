@@ -1,127 +1,131 @@
-# PuzzleCam — Gesture Capture
+# PuzzleCam — съёмка жестами
 
-App de fotomatón controlada por gestos manuales que corre completamente en el navegador. Sin instalación, sin backend, sin dependencias que instalar.
-
----
-
-## **DESCRIPCIÓN**
-
-PuzzleCam captura una foto usando las manos como "marco", la convierte en un rompecabezas 3x3 con efecto fotográfico en blanco y negro, y permite armarlo usando gestos de pinch. Al completarlo, se guarda en una tira de fotos descargable.
+Фотобудка с управлением жестами рук, которая полностью работает в браузере. Без установки, бэкенда и локальных зависимостей.
 
 ---
 
-## **REQUISITOS DEL SISTEMA**
+## Описание
 
-- **Navegador:** Chrome o Edge (recomendado), Firefox
-- **Hardware:** Cámara web
-- **Conexión a internet:** Requerida para cargar el modelo de MediaPipe (~10MB, solo la primera vez)
-- **Servidor local:** Requerido para ejecutar la app (no se puede abrir como archivo directamente)
+PuzzleCam делает снимок, используя руки как рамку, превращает его в чёрно-белый пазл 3×3 и позволяет собрать изображение жестами щипка. Готовый снимок сохраняется в скачиваемую фотоленту.
 
 ---
 
-## **INSTALACIÓN Y CONFIGURACIÓN**
+## Системные требования
 
-### 1. Clonar el repositorio
+- **Браузер:** Chrome или Edge (рекомендуется), Firefox
+- **Оборудование:** веб-камера
+- **Интернет:** нужен для загрузки модели MediaPipe (~10 МБ, только при первом запуске)
+- **Локальный сервер:** необходим для локального запуска — напрямую как файл приложение не откроется
+
+---
+
+## Установка и запуск
+
+### 1. Клонируйте репозиторий
 
 ```bash
 git clone https://github.com/dkikowe/reel-4.git
 cd reel-4
 ```
 
-### 2. Levantar un servidor local
+### 2. Запустите локальный сервер
 
-La app usa módulos ES y acceso a cámara, por lo que necesita correr sobre HTTP.
+Приложение использует ES-модули и доступ к камере, поэтому его нужно открывать по HTTP.
 
-Instala la extensión [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) en VS Code y haz clic en **Go Live**.
+Можно установить расширение [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) для VS Code и нажать **Go Live**.
 
-### 3. Abrir en el navegador
+### 3. Откройте сайт в браузере
 
-```
+```text
 http://localhost:5500
 ```
 
-Permite el acceso a la cámara cuando el navegador lo solicite.
+Разрешите доступ к камере, когда браузер запросит его.
+
+Production-версия: [reel-4.vercel.app](https://reel-4.vercel.app)
 
 ---
 
-## **ESTRUCTURA DEL PROYECTO**
+## Структура проекта
 
-```
-Puzzle/
-├── index.html        # Punto de entrada de la app
-├── app.js            # Lógica completa (tracking, puzzle, galería)
+```text
+reel-4/
+├── index.html        # Точка входа
+├── app.js            # Камера, распознавание жестов, пазл и галерея
 ├── css/
-│   └── styles.css    # Estilos y layout
+│   └── styles.css    # Стили и компоновка
+├── PROMPT.md         # Промпт, восстановленный по реализации
+├── vercel.json       # Настройки Vercel
 └── .gitignore
 ```
 
 ---
 
-## **GESTOS DE CONTROL**
+## Управление жестами
 
-| Gesto | Acción |
+| Жест | Действие |
 |---|---|
-| Ambas manos haciendo pinch | Congelar el área y comenzar cuenta regresiva |
-| Una mano haciendo pinch sobre una pieza | Arrastrar la pieza del puzzle |
-| Puño cerrado (mantener) | Guardar puzzle completado / Reiniciar tablero |
+| Щипок обеими руками | Зафиксировать область и начать обратный отсчёт |
+| Щипок одной рукой над деталью | Перетащить деталь пазла |
+| Сжатый кулак | Сохранить собранный пазл или сбросить текущую доску |
 
 ---
 
-## **LÓGICA DE LA APLICACIÓN**
+## Как это работает
 
-1. Muestra ambas manos a la cámara y haz pinch para definir el recuadro de captura
-2. Mantén el pinch durante la cuenta regresiva — la foto se toma automáticamente
-3. La foto se divide en un puzzle 3x3 con filtro de fotomatón en blanco y negro
-4. Reorganiza las piezas con gestos de pinch
-5. Al completarlo, cierra el puño para guardar en la tira con animación de fragmentación
-6. Descarga la tira completa cuando tengas 3 puzzles guardados
-
----
-
-## **STACK TECNOLÓGICO**
-
-- **[MediaPipe Tasks Vision](https://developers.google.com/mediapipe)** `v0.10.14` — detección de landmarks de la mano
-- **Canvas 2D API** — renderizado, piezas del puzzle, efecto fotomatón
-- **JavaScript (ES Modules)** — sin frameworks
-- **CSS Custom Properties** — theming y layout
-
-Todas las dependencias externas se cargan por CDN. No se requiere ninguna instalación adicional.
-
-El prompt reconstruido a partir de la implementación está disponible en [`PROMPT.md`](PROMPT.md).
+1. Покажите камере обе руки и сделайте щипок, чтобы задать рамку снимка.
+2. Удерживайте щипок во время обратного отсчёта — снимок будет сделан автоматически.
+3. Фотография получит чёрно-белый эффект фотобудки и разделится на пазл 3×3.
+4. Переставляйте детали жестом щипка.
+5. Собрав пазл, сожмите кулак, чтобы сохранить кадр в фотоленту с эффектом разлёта фрагментов.
+6. Когда сохраните три кадра, скачайте готовую фотоленту в PNG.
 
 ---
 
-## **GUIA DE SOLUCION DE PROBLEMAS**
+## Технологии
 
-### **La cámara no enciende**
+- **[MediaPipe Tasks Vision](https://developers.google.com/mediapipe)** `v0.10.14` — распознавание ориентиров рук
+- **Canvas 2D API** — отрисовка видео, деталей пазла и эффекта фотобудки
+- **JavaScript (ES Modules)** — без фреймворков
+- **CSS Custom Properties** — тема и компоновка
 
-Verifica que ninguna otra aplicación (Teams, Zoom, Discord, etc.) esté usando la cámara en segundo plano.
+Все внешние зависимости загружаются через CDN. Устанавливать пакеты не требуется.
 
-### **La app no carga el modelo**
-
-Verifica tu conexión a internet. El modelo de MediaPipe (~10MB) se descarga desde `storage.googleapis.com` y el runtime desde `cdn.jsdelivr.net`. Si alguno de esos dominios está bloqueado en tu red, la app no podrá iniciar.
-
-### **La app muestra pantalla negra**
-
-Asegúrate de estar abriendo la app desde un servidor local (HTTP), no directamente como archivo desde el explorador de archivos.
-
-### **El gesto de pinch no se detecta**
-
-Asegúrate de tener buena iluminación y que ambas manos sean visibles para la cámara. Acerca más el índice y el pulgar hasta que el punto amarillo en pantalla se active.
+Восстановленный по реализации промпт находится в [`PROMPT.md`](PROMPT.md).
 
 ---
 
-## **COMPATIBILIDAD DE NAVEGADORES**
+## Решение проблем
 
-| Navegador | Soporte |
+### Камера не включается
+
+Проверьте, не используется ли камера другим приложением — например, Teams, Zoom или Discord.
+
+### Модель не загружается
+
+Проверьте интернет-соединение. Модель MediaPipe (~10 МБ) загружается с `storage.googleapis.com`, а среда выполнения — с `cdn.jsdelivr.net`. Если один из этих доменов заблокирован, приложение не запустится.
+
+### Отображается чёрный экран
+
+Убедитесь, что открываете приложение через локальный HTTP-сервер, а не напрямую из файлового менеджера.
+
+### Жест щипка не распознаётся
+
+Обеспечьте хорошее освещение и держите обе руки в поле зрения камеры. Сведите кончики указательного и большого пальцев, пока на экране не активируется жёлтая точка.
+
+---
+
+## Совместимость браузеров
+
+| Браузер | Поддержка |
 |---|---|
-| Chrome / Edge | Recomendado |
-| Firefox | Compatible |
-| Safari | Limitado (puede requerir permisos adicionales) |
-| Movil | Limitado (recomendado en escritorio) |
+| Chrome / Edge | Рекомендуется |
+| Firefox | Поддерживается |
+| Safari | Ограниченная, могут потребоваться дополнительные разрешения |
+| Мобильные браузеры | Ограниченная, рекомендуется компьютер |
 
 ---
 
-## **LICENCIA**
+## Лицензия
 
-MIT — libre para usar, modificar y compartir.
+MIT — разрешено использовать, изменять и распространять.

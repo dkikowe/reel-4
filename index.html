@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ru">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Puzzle Cam — Gesture Capture</title>
+<title>PuzzleCam — Съёмка жестами</title>
 <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -15,21 +15,21 @@
     <canvas id="sceneCanvas"></canvas>
 
     <div class="hud-top">
-      <div class="brand">PUZZLE·CAM <small>hand-frame capture</small></div>
+      <div class="brand">PUZZLE·CAM <small>съёмка жестами</small></div>
       <div class="status-pill">
         <span id="statusDot" class="status-dot"></span>
-        <span id="statusText">iniciando cámara…</span>
+        <span id="statusText">запуск камеры…</span>
       </div>
     </div>
 
     <div id="progressBadge" class="progress-badge">
-      <span id="progressText">0 / 9 piezas colocadas</span>
+      <span id="progressText">установлено деталей: 0 / 9</span>
     </div>
 
     <div id="loadingOverlay">
-      <div class="loader-text" id="loaderText">cargando modelo HandLandmarker…</div>
+      <div class="loader-text" id="loaderText">загрузка модели HandLandmarker…</div>
       <div class="loader-bar"></div>
-      <button type="button" id="loaderRetry" class="loader-retry hidden">reintentar</button>
+      <button type="button" id="loaderRetry" class="loader-retry hidden">повторить</button>
     </div>
 
     <div id="errorBanner"></div>
@@ -37,28 +37,28 @@
 
   <aside id="gallery">
     <div class="gallery-head">
-      <span class="gallery-title">Tira</span>
+      <span class="gallery-title">Фотолента</span>
       <span class="gallery-count" id="galleryCount">0 / 3</span>
     </div>
 
     <div class="strip-complete-msg" id="stripCompleteMsg">
-      tira completa — descarga o reinicia para seguir
+      фотолента заполнена — скачайте или начните заново
     </div>
 
     <div id="galleryStrip" class="gallery-strip">
       <div class="gallery-empty" id="galleryEmpty">
-        Tus rompecabezas completados<br/>aparecerán aquí.
+        Собранные пазлы<br/>появятся здесь.
       </div>
     </div>
 
     <div class="gallery-actions">
-      <button type="button" id="downloadStripBtn" class="gallery-action-btn" disabled>descargar tira</button>
-      <button type="button" id="resetAllBtn" class="gallery-action-btn gallery-action-btn--danger">reiniciar todo</button>
+      <button type="button" id="downloadStripBtn" class="gallery-action-btn" disabled>скачать фотоленту</button>
+      <button type="button" id="resetAllBtn" class="gallery-action-btn gallery-action-btn--danger">начать заново</button>
     </div>
   </aside>
 
 </div>
 
-<script type="module" src="./app.js"></script>
+<script type="module" src="./app.js?v=ru-1"></script>
 </body>
 </html>
